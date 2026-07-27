@@ -1,0 +1,103 @@
+device:
+  id: "edge-rgb-ir-demo-001"
+
+input:
+  rgb_source: "0"
+  ir_source: null
+  use_fake_ir: true
+  mirror: true
+  width: 640
+  height: 480
+  fps: 15
+
+face_detection:
+  backend: "haar"
+  min_face_size: 80
+  detection_interval_ms: 200
+
+face_validation:
+  min_confidence: 0.80
+  required_landmarks: 5
+  min_box_area_ratio: 0.03
+  max_box_area_ratio: 0.75
+  min_edge_margin_ratio: 0.02
+  landmark_inset_ratio: 0.02
+  min_eye_separation_ratio: 0.16
+  min_mouth_separation_ratio: 0.10
+
+quality:
+  min_brightness: 50
+  max_brightness: 210
+  sharpness_reference: 150.0
+  target_face_area_ratio: 0.05
+
+ir_liveness:
+  mode: "active_ir"
+  min_brightness: 40
+  max_brightness: 220
+  texture_reference: 35.0
+  max_alignment_distance_px: 120.0
+  min_delta: 8.0
+  target_delta: 35.0
+  allow_rgb_roi_fallback: true
+  rgb_roi_fallback_alignment_score: 0.85
+
+depth_liveness:
+  orientation_mismatch_rotation: "clockwise"
+  mirror_depth_horizontally: false
+  valid_min_depth_m: 0.15
+  valid_max_depth_m: 1.50
+  roi_inset_ratio: 0.12
+  min_face_valid_ratio: 0.70
+  min_face_relief_m: 0.025
+  target_face_relief_m: 0.040
+  min_face_depth_std_m: 0.006
+  target_face_depth_std_m: 0.015
+  min_distance_m: 0.18
+  max_distance_m: 1.00
+  planar_residual_tolerance_m: 0.003
+  max_planar_inlier_ratio: 0.85
+  min_center_depth_contrast_m: 0.004
+  min_detrended_relief_m: 0.012
+  min_curvature_improvement_ratio: 0.15
+  min_liveness_for_pass: 0.80
+
+temporal_liveness:
+  window_frames: 7
+  required_consecutive_passes: 5
+  failure_tolerance_frames: 1
+
+identity:
+  enabled: true
+  backend: "sface"
+  model_path: "models/face_recognition_sface_2021dec_int8bq.onnx"
+  model_name: "sface_int8bq"
+  match_metric: "cosine"
+  match_threshold: 0.363
+
+attendance:
+  db_path: "data/attendance.sqlite3"
+  cooldown_seconds: 60
+
+ir_led:
+  enabled: false
+  gpio_pin: 18
+  settle_ms: 60
+
+fusion:
+  rgb_quality_weight: 0.45
+  ir_liveness_weight: 0.40
+  sync_weight: 0.15
+  pass_threshold: 0.70
+  retry_threshold: 0.50
+  min_ir_liveness_for_pass: 0.60
+
+cloud:
+  enabled: false
+  verify_url: "http://127.0.0.1:8000/verify"
+  upload_best_pairs: 3
+  timeout_seconds: 10
+
+runtime:
+  show_preview: true
+  log_interval_seconds: 1

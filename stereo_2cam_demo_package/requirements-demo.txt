@@ -1,0 +1,10 @@
+﻿numpy>=1.24
+opencv-python>=4.8
+matplotlib>=3.7
+
+# Optional for face ROI / landmark-based scripts:
+# mediapipe>=0.10
+
+# Optional for HITNet/RAFT ONNX deep stereo trials:
+# onnxruntime>=1.16
+

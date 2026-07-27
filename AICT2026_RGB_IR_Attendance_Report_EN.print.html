@@ -1,0 +1,345 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title>Design of an IoT Face Attendance System Based on RGB and Active Infrared Fusion</title>
+  <meta name="Author" content="[Author group]">
+  <meta name="LastAuthor" content="Hieu Dang Van">
+  <meta name="Company" content="IEEE">
+  <meta name="Subject" content="AICT 2026 report">
+  <meta name="Description" content="Generated from AICT2026_Template.docx and reviewed against the project source code.">
+  <meta name="Keywords" content="IoT, RGB-IR, liveness, edge computing, face attendance">
+  <meta name="CreationTime" content="2025-05-13T10:58:00Z">
+  <meta name="ModificationTime" content="2025-05-13T10:58:00Z">
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.6">
+  <style type="text/css">
+    p.p1 {margin: 3.0px 0.0px 0.0px 0.0px; text-align: center; font: 14.0px Arial}
+    p.p2 {margin: 12.0px 0.0px 12.0px 0.0px; text-align: center; font: 11.0px 'Times New Roman'}
+    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: center; font: 10.0px 'Times New Roman'}
+    p.p4 {margin: 12.0px 0.0px 12.0px 0.0px; text-align: center; font: 10.0px 'Times New Roman'}
+    p.p5 {margin: 0.0px 0.0px 6.0px 0.0px; text-align: center; font: 11.0px Arial}
+    p.p6 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: justify; font: 10.0px 'Times New Roman'}
+    p.p7 {margin: 12.0px 0.0px 12.0px 0.0px; text-align: justify; font: 10.0px 'Times New Roman'}
+    p.p8 {margin: 0.0px 0.0px 0.0px 0.0px; font: 10.0px 'Times New Roman'; min-height: 11.0px}
+    p.p9 {margin: 6.0px 0.0px 3.0px 0.0px; font: 11.0px Arial}
+    p.p10 {margin: 0.0px 0.0px 3.0px 0.0px; text-align: justify; font: 11.0px 'Times New Roman'}
+    p.p11 {margin: 3.0px 0.0px 3.0px 0.0px; font: 11.0px 'Times New Roman'}
+    p.p12 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: center; font: 12.0px Times; min-height: 14.0px}
+    p.p13 {margin: 2.0px 0.0px 4.0px 0.0px; text-align: center; font: 10.0px 'Times New Roman'}
+    p.p14 {margin: 2.0px 0.0px 2.0px 0.0px; text-align: center; font: 10.0px 'Times New Roman'}
+    p.p15 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: center; font: 9.0px 'Times New Roman'}
+    p.p16 {margin: 0.0px 0.0px 0.0px 0.0px; font: 9.0px 'Times New Roman'}
+    p.p17 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: center; font: 8.0px 'Times New Roman'}
+    p.p18 {margin: 0.0px 0.0px 0.0px 0.0px; font: 8.0px 'Times New Roman'}
+    p.p19 {margin: 0.0px 0.0px 1.0px 14.2px; text-align: justify; font: 10.0px 'Times New Roman'}
+    table.t1 {border-collapse: collapse}
+    td.td1 {border-style: solid; border-width: 1.0px 1.0px 1.0px 1.0px; border-color: #bfbfbf #bfbfbf #bfbfbf #bfbfbf; padding: 0.0px 5.0px 0.0px 5.0px}
+  </style>
+
+  <style type="text/css">
+    @page {
+      size: A4;
+      margin: 2.5cm 2cm 2.5cm 3cm;
+      @bottom-center {
+        content: counter(page);
+        font-family: "Times New Roman", serif;
+        font-size: 11pt;
+      }
+    }
+    html, body { margin: 0; padding: 0; }
+    body {
+      color: #000;
+      background: #fff;
+      font-family: "Times New Roman", serif !important;
+      font-size: 11pt !important;
+      line-height: 1.0;
+    }
+    .front { column-count: 1; }
+    .paper {
+      column-count: 2;
+      column-gap: 0.8cm;
+      column-fill: auto;
+    }
+    p { font-family: "Times New Roman", serif !important; font-style: normal !important; font-weight: normal !important; }
+    p.p1 {
+      margin: 3pt 0 0;
+      text-align: center;
+      font-family: Arial, sans-serif !important;
+      font-size: 14pt !important;
+      font-weight: bold !important;
+      line-height: 1;
+    }
+    p.p2 { margin: 12pt 0; text-align: center; font-size: 11pt !important; font-weight: bold !important; }
+    p.p3 { margin: 0; text-align: center; font-size: 10pt !important; }
+    p.p4 { margin: 12pt 0; text-align: center; font-size: 10pt !important; font-style: italic !important; }
+    p.p5 { margin: 0 0 6pt; text-align: center; font-family: Arial, sans-serif !important; font-size: 11pt !important; font-weight: bold !important; }
+    p.p6 { margin: 0; text-align: justify; font-size: 10pt !important; }
+    p.p7 { margin: 12pt 0; text-align: justify; font-size: 10pt !important; }
+    p.p7::first-letter { font-weight: bold; }
+    p.p8 { display: none; }
+    p.p9 {
+      margin: 6pt 0 3pt;
+      font-family: Arial, sans-serif !important;
+      font-size: 11pt !important;
+      font-weight: bold !important;
+      break-after: avoid-column;
+    }
+    p.p10 {
+      margin: 0 0 3pt;
+      text-align: justify;
+      text-indent: 0.5cm;
+      font-size: 11pt !important;
+      orphans: 3;
+      widows: 3;
+    }
+    p.p11 {
+      margin: 3pt 0;
+      font-size: 11pt !important;
+      font-weight: bold !important;
+      break-after: avoid-column;
+    }
+    p.p13 { margin: 2pt 0 4pt; text-align: center; font-size: 10pt !important; font-style: italic !important; break-after: avoid-column; }
+    p.p14 { margin: 2pt 0; text-align: center; font-size: 10pt !important; font-style: italic !important; }
+    p.p15, p.p16 { margin: 0; font-size: 9pt !important; }
+    p.p17, p.p18 { margin: 0; font-size: 8pt !important; }
+    p.p19 { margin: 0 0 1pt 0.5cm; text-indent: -0.5cm; text-align: justify; font-size: 10pt !important; }
+    .report-figure { width: 100%; text-align: center; break-inside: avoid; }
+    .report-figure img { width: 96%; height: auto; filter: grayscale(100%); }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; break-inside: avoid; margin: 0 0 4pt; }
+    td { border: 0.5pt solid #777 !important; padding: 2pt 3pt !important; vertical-align: middle; }
+    tr:first-child td { background: #ddd; font-weight: bold; }
+  </style>
+</head>
+<body>
+<section class="front">
+<p class="p1">DESIGN OF AN IOT FACE ATTENDANCE SYSTEM<br>
+BASED ON RGB AND ACTIVE INFRARED FUSION</p>
+<p class="p2">[Author 1]*, [Author 2], [Author 3]</p>
+<p class="p3">[Department/Faculty], [University/Institute], [Address]</p>
+<p class="p4">*Email: [corresponding author email]</p>
+<p class="p5">Abstract</p>
+<p class="p6">This paper presents the design and implementation of an edge-based Internet of Things (IoT) face attendance prototype that combines visible-spectrum RGB images with active infrared (IR) imagery. The prototype validates a multi-channel acquisition architecture in which image quality and liveness are assessed locally, a decision is produced at the edge, and only selected image pairs are forwarded to an optional cloud service. Implemented in Python and OpenCV, the system supports webcams, video files, separate RGB and IR cameras, or a single webcam with simulated LED-off and LED-on IR frames. Faces are detected using either a Haar Cascade or YuNet; the YuNet backend additionally returns a confidence value and five facial landmarks. The RGB quality score combines sharpness, brightness, and relative face size. The active-IR liveness score combines the intensity difference between LED-on and LED-off frames, RGB–IR face-box alignment, texture, and brightness. A weighted fusion engine produces a final score and assigns PASS, RETRY, or REJECT, with an additional minimum-IR constraint preventing PASS when liveness evidence is weak. A FastAPI mock service accepts two face crops and returns a verification response, while network failures do not terminate the edge loop. Module-level experiments on synthetic inputs passed all 13 test cases, confirming the expected properties of the scoring functions and decision rules. The prototype demonstrates architectural and software feasibility; however, it is not yet a complete biometric attendance system because identity recognition is absent, the thresholds have not been calibrated on real IR hardware, and presentation-attack performance has not been evaluated on a representative dataset.</p>
+<p class="p7">Keywords: IoT edge, face attendance, RGB–IR, liveness, multimodal fusion.</p>
+<p class="p8"><br></p>
+</section>
+<section class="paper"><p class="p9">1. INTRODUCTION</p>
+<p class="p10">Face-based attendance reduces manual interaction and enables a contactless user experience. However, systems that rely only on RGB images can deteriorate under changing illumination, motion blur, or insufficient face size. More importantly, a conventional face detector merely localizes regions that resemble faces and does not establish whether the observed subject is physically present. Printed photographs, replayed screens, and masks may therefore constitute presentation attacks unless a liveness layer is introduced. Prior multi-channel studies indicate that combining color, depth, and infrared information can provide complementary evidence for presentation-attack detection (PAD) [3–5].</p>
+<p class="p10">The investigated project implements a laptop-first minimum viable product (MVP) that simulates the intended processing flow of a Raspberry Pi 4 edge device. Acquisition, face detection, quality assessment, IR analysis, and fusion are all executed locally. The cloud is an optional component reserved for deeper verification. This edge-first design reduces transmitted data, continues producing local responses during network outages, and allows individual algorithms to be replaced without restructuring the complete pipeline.</p>
+<p class="p10">The main contributions are: (i) an RGB and LED-off/LED-on IR acquisition architecture that operates with real cameras or simulated inputs; (ii) lightweight, interpretable rule-based scores normalized to [0,1]; (iii) a three-state fusion mechanism with a minimum liveness constraint; (iv) interchangeable Haar and YuNet face-detection backends; and (v) a synthetic unit-test suite that requires no camera. The present scope validates the pipeline and does not claim production-level face-recognition or anti-spoofing accuracy.</p>
+<p class="p9">2. EXPERIMENTAL METHOD</p>
+<p class="p11">2.1. System architecture</p>
+<p class="p10">The processing flow is divided into independent modules. VideoSource manages input streams and timestamps; FaceDetector locates the largest face; quality.py evaluates RGB quality; active_ir.py calculates liveness evidence; fusion.py makes the local decision; visualization.py renders the preview; ir_led.py controls GPIO; and cloud_mock/app.py emulates a remote verification service. YAML configuration centralizes resolution, input sources, thresholds, and weights. Figure 1 summarizes the data flow between these modules.</p>
+<div class="report-figure"><img src="file:///Users/anhtu/Documents/project/IOT-final-project/docs/report_architecture_en.png" alt="RGB and active-IR edge architecture"></div>
+<p class="p13">Figure 1. RGB and active-IR edge-processing architecture of the prototype.</p>
+<p class="p11">2.2. Acquisition and face detection</p>
+<p class="p10">The system accepts a webcam index, a video-file path, or a stream URL. Each acquired frame is accompanied by a millisecond timestamp. In single-webcam mode, the RGB image is converted to grayscale, enhanced using CLAHE, and lightly Gaussian-blurred. A darker IR_off frame and an enhanced IR_on frame are then generated to simulate the LED response. In hardware mode, the controller switches the LED off, waits 60 ms, captures IR_off, switches the LED on, waits another 60 ms, and captures IR_on. The default GPIO pin is 18. If gpiozero is unavailable, LED control is safely disabled and a warning is logged.</p>
+<p class="p10">The Haar backend uses OpenCV's frontal-face cascade with scaleFactor = 1.1, minNeighbors = 5, and selects the bounding box with the largest area. It provides a low-cost baseline based on the classical boosted-cascade approach [1]. The YuNet backend loads an ONNX model and, in yunet.yaml, uses a 640×640 detector input, a score threshold of 0.7, an NMS threshold of 0.3, and top-k = 5000. Detected coordinates are scaled back to the source resolution, rejected when either dimension is below 60 pixels, and returned with five landmarks and a confidence value. YuNet is designed as a compact real-time face detector [2].</p>
+<p class="p11">2.3. RGB image-quality score</p>
+<p class="p10">Within the detected face region, sharpness is defined as the variance of the Laplacian, brightness is the mean grayscale intensity, and relative size is the face area divided by the complete frame area and normalized by a target ratio of 0.05. Each component is clamped to [0,1]. The brightness score equals 1 within [50,210] and decreases linearly toward the image-intensity limits of 0 and 255 outside that interval. The RGB score is calculated as</p>
+<p class="p14">Q_RGB = 0.40S_sharp + 0.35S_bright + 0.25S_size. <span class="Apple-converted-space">  </span>(1)</p>
+<p class="p10">The weighting prioritizes sharpness because blur degrades both detection and downstream feature extraction. Brightness is the second-largest component, while relative face size prevents distant subjects from being accepted. If no face box is available, every quality component is set to zero.</p>
+<p class="p11">2.4. Active-infrared liveness</p>
+<p class="p10">The IR region of interest preferably uses a face box detected in IR_on. If IR detection fails, the system can reuse the RGB region with a fallback alignment score of 0.85. The delta component uses the positive part of IR_on − IR_off and averages it over the selected region. With a minimum difference of 8 and a target difference of 35 grayscale levels, the delta score is clamp((ΔIR−8)/(35−8)). Alignment decreases linearly with the Euclidean distance between RGB and IR box centers and reaches zero at 120 pixels. Texture is the Laplacian variance normalized by 35, while the IR brightness score uses the valid interval [40,220].</p>
+<p class="p14">L_IR = 0.35S_delta + 0.25S_align + 0.20S_texture + 0.20S_bright. <span class="Apple-converted-space">  </span>(2)</p>
+<p class="p10">Giving the LED-off/LED-on difference the largest liveness weight tests the subject's response to active stimulation instead of observing only a static IR image. Nevertheless, the method remains heuristic. Previous work supports the usefulness of multispectral data for PAD, but near-infrared sensing alone does not constitute an absolute security guarantee [3–5].</p>
+<p class="p11">2.5. Synchronization, fusion, and cloud</p>
+<p class="p10">The synchronization score is S_sync = max(0, 1−|t_RGB−t_IR|/250). It equals 1 for identical timestamps and decreases to zero when the difference reaches 250 ms. The normalized fusion score is</p>
+<p class="p14">F = 0.45Q_RGB + 0.40L_IR + 0.15S_sync. <span class="Apple-converted-space">  </span>(3)</p>
+<p class="p10">A result is PASS when F ≥ 0.70 and L_IR ≥ 0.60, RETRY when F ≥ 0.50, and REJECT otherwise. The minimum-IR condition prevents a high-quality RGB image from being accepted when liveness evidence is weak. Only PASS and RETRY frames can be uploaded when cloud.enabled is true. The multipart request contains device_id, rgb.jpg, and ir.jpg; crops are JPEG-encoded at quality 85 and the default timeout is 10 s. Network exceptions are logged without terminating the application. The mock service checks that two non-empty files are present and returns identityScore, livenessScore, spoofRisk, and decision. Because these values are currently fixed, the service is suitable only for integration testing.</p>
+<p class="p11">2.6. Experimental setup</p>
+<p class="p10">The software environment uses Python, OpenCV, NumPy, PyYAML, Requests, FastAPI, Uvicorn, and Pytest. Synthetic image matrices isolate algorithm behavior from camera hardware: uniform dark and normal images, high-edge and Gaussian-blurred images, aligned and distant boxes, LED-off/LED-on pairs with a controlled intensity difference, and four fusion-score combinations. The reproducible command is python3 -m pytest -q. The repository contains no real-camera benchmark or PAD dataset; therefore, the experiments verify logical correctness and module stability rather than operational accuracy.</p>
+<p class="p9">3. RESULTS AND DISCUSSION</p>
+<p class="p11">3.1. Module-level test results</p>
+<p class="p10">All 13 automated tests passed. They confirm that an image inside the valid brightness range receives a brightness score of 1; a dark image scores lower; Gaussian blur reduces sharpness; closely aligned boxes produce alignment &gt; 0.9 while distant boxes produce zero; a uniform IR image has zero texture; additional texture increases liveness; a 50-level LED response produces a delta score of 1; the RGB region is used when IR detection is missing; and fusion returns the expected three decision states.</p>
+<p class="p13">Table 1. Summary of automated test results.</p>
+<table cellspacing="0" cellpadding="0" class="t1">
+  <tbody>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p15">Test group</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">Tests</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">Result</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p16">RGB quality</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">3</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">3 passed</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p16">IR/liveness</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">6</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">6 passed</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p16">Fusion</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">4</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">4 passed</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p16">Total</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">13</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">13 passed</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p class="p11">3.2. Decision-rule analysis</p>
+<p class="p10">Table 2 was calculated directly by make_decision using the default configuration. The strong-input scenario reaches F = 0.895 and produces PASS. The moderate scenario reaches 0.633 and produces RETRY, while the poor scenario reaches 0.115 and produces REJECT. When RGB quality is 1.0 but IR liveness is only 0.2, the final score is 0.680 and remains RETRY. In addition to the weighted score, PASS is explicitly blocked whenever F exceeds 0.70 but L_IR remains below 0.60. The rule reflects the intended security posture: excellent visible-image quality cannot substitute for liveness evidence.</p>
+<p class="p13">Table 2. Fusion results for four synthetic score scenarios.</p>
+<table cellspacing="0" cellpadding="0" class="t1">
+  <tbody>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p17">Scenario</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p17">QRGB</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p17">LIR</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p17">Sync</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p17">F</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p17">Decision</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p18">Strong</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p17">0.90</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p17">0.85</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p17">1.00</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p17">0.895</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p17">PASS</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p18">Moderate</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p17">0.65</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p17">0.55</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p17">0.80</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p17">0.633</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p17">RETRY</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p18">Poor</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p17">0.10</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p17">0.10</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p17">0.20</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p17">0.115</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p17">REJECT</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p18">High RGB, low IR</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p17">1.00</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p17">0.20</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p17">1.00</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p17">0.680</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p17">RETRY</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p class="p11">3.3. Design strengths</p>
+<p class="p10">First, the modular pipeline allows the detector, PAD algorithm, or cloud service to be replaced independently. Second, most processing consists of classical image operations plus a compact ONNX detector, which is appropriate for initial experiments on resource-constrained edge hardware. Third, scores and decision reasons are logged, supporting calibration and explaining RETRY or REJECT outcomes. Fourth, the three input modes and RGB-region fallback facilitate incremental migration from a laptop to a Raspberry Pi. Finally, cloud processing is optional and communication failures do not break the edge loop, which is desirable for IoT deployments with intermittent connectivity.</p>
+<p class="p11">3.4. Limitations and validity threats</p>
+<p class="p10">The 13/13 result demonstrates conformance to the implemented specification; it does not measure APCER, BPCER, identity-recognition accuracy, false-match rate, or end-to-end latency. Simulated IR is derived from the RGB frame, making the two channels dependent and perfectly synchronized. It therefore cannot support conclusions about resistance to printed photographs, display replay, or masks. The intensity delta may vary with ambient illumination, automatic exposure, material reflectance, and subject motion between captures. Pixel-based alignment also depends on resolution and geometric calibration between two cameras. Furthermore, the system selects only the largest face and lacks multi-person tracking, attendance storage, identity embeddings and matching, data encryption, device authentication, and replay protection.</p>
+<p class="p10">The mock cloud returns fixed scores whenever two non-empty files are received and is therefore not a genuine verifier. Uploading every PASS or RETRY frame can create duplicate events and consume bandwidth because upload_best_pairs is not yet used for ranking or limiting candidates. The configured detection_interval_ms is also not enforced in main.py; face detection currently executes on every loop iteration. These gaps between configuration and runtime behavior should be resolved before performance benchmarking.</p>
+<p class="p11">3.5. Future development</p>
+<p class="p10">The next experimental phase should integrate an RGB camera, a NoIR camera, and an 850-nm LED; lock or record exposure; perform intrinsic and extrinsic calibration to map regions between sensors; and collect bona fide and attack samples involving photographs, screens, replay, and masks under varied conditions. Thresholds should be selected using a validation set, and PAD performance should be reported using APCER, BPCER, and ACER together with frame rate, P95 latency, CPU and memory usage, power consumption, and network traffic. A trained multi-channel model may eventually replace the texture and delta rules while retaining interpretable quality gates and failure handling.</p>
+<p class="p10">A complete attendance product additionally requires consent-based enrollment, feature embedding and identity matching, duplicate check-in prevention, an event database, clock synchronization, a management dashboard, access control, encryption in transit and at rest, image-retention policies, and audit logs. Software improvements should enforce detection_interval_ms, rank the best image pairs within a time window, honor upload_best_pairs, add retry backoff and idempotency, cover API/capture/configuration/YuNet paths with tests, containerize the services, and benchmark the deployment on Raspberry Pi hardware.</p>
+<p class="p9">4. CONCLUSION</p>
+<p class="p10">This paper analyzed and evaluated an IoT face-attendance MVP that combines RGB imagery with active infrared sensing. The project implements the complete acquisition–detection–scoring–fusion–visualization–mock-cloud chain. Weighted equations and a minimum-IR constraint yield an interpretable three-state decision. All 13 module tests passed, and synthetic fusion scenarios confirmed the intended behavior, particularly that excellent RGB quality cannot override weak liveness evidence. The current system is best understood as a laptop-first architectural and experimentation platform that can be migrated to edge hardware. Demonstrating real-world effectiveness will require real IR hardware, a representative PAD dataset, identity recognition, standardized evaluation, and production-grade security and privacy controls.</p>
+<p class="p9">ACKNOWLEDGEMENT</p>
+<p class="p10">The authors thank [institution/supervisor name] for providing equipment, the experimental environment, and technical feedback during development of the prototype.</p>
+<p class="p9">REFERENCES</p>
+<p class="p19">[1] P. Viola, M. Jones, “Rapid Object Detection using a Boosted Cascade of Simple Features,” Proceedings of CVPR, vol. 1, pp. I-511–I-518, 2001.</p>
+<p class="p19">[2] W. Wu, H. Peng, S. Yu, “YuNet: A Tiny Millisecond-level Face Detector,” Machine Intelligence Research, vol. 20, pp. 656–665, 2023, doi: 10.1007/s11633-023-1423-y.</p>
+<p class="p19">[3] A. George, S. Marcel, “Can Your Face Detector Do Anti-spoofing? Face Presentation Attack Detection with a Multi-Channel Face Detector,” arXiv:2006.16836, 2020.</p>
+<p class="p19">[4] S. Liu, B. Yang, P. C. Yuen, G. Zhao, “A 3D Mask Face Anti-spoofing Database with Real World Variations,” Proceedings of CVPR Workshops, 2016.</p>
+<p class="p19">[5] S. Liu et al., “Detecting Presentation Attacks Using Multispectral Imagery,” Proceedings of CVPR Workshops, 2018.</p>
+<p class="p19">[6] OpenCV, “Face Detection using YuNet,” OpenCV Zoo, https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet (accessed July 12, 2026).</p>
+<p class="p19">[7] FastAPI, “Request Files,” FastAPI Documentation, https://fastapi.tiangolo.com/tutorial/request-files/ (accessed July 12, 2026).</p>
+</section>
+</body>
+</html>

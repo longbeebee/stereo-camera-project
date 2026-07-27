@@ -1,0 +1,345 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title>Design of an IoT Face Attendance System Based on RGB and Active Infrared Fusion</title>
+  <meta name="Author" content="[Author group]">
+  <meta name="LastAuthor" content="Hieu Dang Van">
+  <meta name="Company" content="IEEE">
+  <meta name="Subject" content="AICT 2026 report">
+  <meta name="Description" content="Generated from AICT2026_Template.docx and reviewed against the project source code.">
+  <meta name="Keywords" content="IoT, RGB-IR, liveness, edge computing, face attendance">
+  <meta name="CreationTime" content="2025-05-13T10:58:00Z">
+  <meta name="ModificationTime" content="2025-05-13T10:58:00Z">
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.6">
+  <style type="text/css">
+    p.p1 {margin: 3.0px 0.0px 0.0px 0.0px; text-align: center; font: 14.0px Arial}
+    p.p2 {margin: 12.0px 0.0px 12.0px 0.0px; text-align: center; font: 11.0px 'Times New Roman'}
+    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: center; font: 10.0px 'Times New Roman'}
+    p.p4 {margin: 12.0px 0.0px 12.0px 0.0px; text-align: center; font: 10.0px 'Times New Roman'}
+    p.p5 {margin: 0.0px 0.0px 6.0px 0.0px; text-align: center; font: 11.0px Arial}
+    p.p6 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: justify; font: 10.0px 'Times New Roman'}
+    p.p7 {margin: 12.0px 0.0px 12.0px 0.0px; text-align: justify; font: 10.0px 'Times New Roman'}
+    p.p8 {margin: 0.0px 0.0px 0.0px 0.0px; font: 10.0px 'Times New Roman'; min-height: 11.0px}
+    p.p9 {margin: 6.0px 0.0px 3.0px 0.0px; font: 11.0px Arial}
+    p.p10 {margin: 0.0px 0.0px 3.0px 0.0px; text-align: justify; font: 11.0px 'Times New Roman'}
+    p.p11 {margin: 3.0px 0.0px 3.0px 0.0px; font: 11.0px 'Times New Roman'}
+    p.p12 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: center; font: 12.0px Times; min-height: 14.0px}
+    p.p13 {margin: 2.0px 0.0px 4.0px 0.0px; text-align: center; font: 10.0px 'Times New Roman'}
+    p.p14 {margin: 2.0px 0.0px 2.0px 0.0px; text-align: center; font: 10.0px 'Times New Roman'}
+    p.p15 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: center; font: 8.0px 'Times New Roman'}
+    p.p16 {margin: 0.0px 0.0px 0.0px 0.0px; font: 8.0px 'Times New Roman'}
+    p.p17 {margin: 0.0px 0.0px 1.0px 14.2px; text-align: justify; font: 10.0px 'Times New Roman'}
+    table.t1 {border-collapse: collapse}
+    td.td1 {border-style: solid; border-width: 1.0px 1.0px 1.0px 1.0px; border-color: #bfbfbf #bfbfbf #bfbfbf #bfbfbf; padding: 0.0px 5.0px 0.0px 5.0px}
+  </style>
+
+  <style type="text/css">
+    @page {
+      size: A4;
+      margin: 2.5cm 2cm 2.5cm 3cm;
+      @bottom-center {
+        content: counter(page);
+        font-family: "Times New Roman", serif;
+        font-size: 11pt;
+      }
+    }
+    html, body { margin: 0; padding: 0; }
+    body {
+      color: #000;
+      background: #fff;
+      font-family: "Times New Roman", serif !important;
+      font-size: 11pt !important;
+      line-height: 1.0;
+    }
+    .front { column-count: 1; }
+    .paper {
+      column-count: 2;
+      column-gap: 0.8cm;
+      column-fill: auto;
+    }
+    p { font-family: "Times New Roman", serif !important; font-style: normal !important; font-weight: normal !important; }
+    p.p1 {
+      margin: 3pt 0 0;
+      text-align: center;
+      font-family: Arial, sans-serif !important;
+      font-size: 14pt !important;
+      font-weight: bold !important;
+      line-height: 1;
+    }
+    p.p2 { margin: 12pt 0; text-align: center; font-size: 11pt !important; font-weight: bold !important; }
+    p.p3 { margin: 0; text-align: center; font-size: 10pt !important; }
+    p.p4 { margin: 12pt 0; text-align: center; font-size: 10pt !important; font-style: italic !important; }
+    p.p5 { margin: 0 0 6pt; text-align: center; font-family: Arial, sans-serif !important; font-size: 11pt !important; font-weight: bold !important; }
+    p.p6 { margin: 0; text-align: justify; font-size: 10pt !important; }
+    p.p7 { margin: 12pt 0; text-align: justify; font-size: 10pt !important; }
+    p.p7::first-letter { font-weight: bold; }
+    p.p8 { display: none; }
+    p.p9 {
+      margin: 6pt 0 3pt;
+      font-family: Arial, sans-serif !important;
+      font-size: 11pt !important;
+      font-weight: bold !important;
+      break-after: avoid-column;
+    }
+    p.p10 {
+      margin: 0 0 3pt;
+      text-align: justify;
+      text-indent: 0.5cm;
+      font-size: 11pt !important;
+      orphans: 3;
+      widows: 3;
+    }
+    p.p11 {
+      margin: 3pt 0;
+      font-size: 11pt !important;
+      font-weight: bold !important;
+      break-after: avoid-column;
+    }
+    p.p13 { margin: 2pt 0 4pt; text-align: center; font-size: 10pt !important; font-style: italic !important; break-after: avoid-column; }
+    p.p14 { margin: 2pt 0; text-align: center; font-size: 10pt !important; font-style: italic !important; }
+    p.p15, p.p16 { margin: 0; font-size: 9pt !important; }
+    p.p17, p.p18 { margin: 0; font-size: 8pt !important; }
+    p.p19 { margin: 0 0 1pt 0.5cm; text-indent: -0.5cm; text-align: justify; font-size: 10pt !important; }
+    .report-figure { width: 100%; text-align: center; break-inside: avoid; }
+    .report-figure img { width: 96%; height: auto; filter: grayscale(100%); }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; break-inside: avoid; margin: 0 0 4pt; }
+    td { border: 0.5pt solid #777 !important; padding: 2pt 3pt !important; vertical-align: middle; }
+    tr:first-child td { background: #ddd; font-weight: bold; }
+  </style>
+</head>
+<body>
+<section class="front">
+<p class="p1">DESIGN OF AN IOT FACE ATTENDANCE SYSTEM<br>
+BASED ON RGB AND ACTIVE INFRARED FUSION</p>
+<p class="p2">[Author 1]*, [Author 2], [Author 3]</p>
+<p class="p3">[Department/Faculty], [University/Institute], [Address]</p>
+<p class="p4">*Email: [corresponding author email]</p>
+<p class="p5">Abstract</p>
+<p class="p6">This paper presents a deployable Internet of Things (IoT) face-attendance MVP built around Raspberry Pi 4, an RGB camera, a near-infrared camera, and an 850-nm active-IR illuminator. The application is designed for real end users at classrooms, laboratories, offices, and controlled entry points. RGB frames are used to detect the face, assess capture quality, generate a biometric embedding, and match the user against enrolled identities. Synchronized LED-off and LED-on IR frames provide liveness evidence that reduces the risk of attendance fraud through printed photographs or replayed displays. The Raspberry Pi performs time-critical quality, identity, liveness, and decision processing at the edge. When a live enrolled user is verified, the device creates a signed attendance event containing the user identifier, device identifier, timestamp, confidence scores, and check-in status. The event is transmitted to a cloud API, stored in a persistent attendance database, exposed to an administrative dashboard, and forwarded to a notification service for real-time delivery to authorized recipients. A local durable queue preserves events during network outages and synchronizes them after connectivity is restored. Duplicate suppression and idempotency keys prevent repeated check-ins from producing multiple records. The architecture separates edge perception from cloud persistence and notification, providing low-latency user feedback, centralized attendance management, traceability, and resilience. The resulting MVP defines an end-to-end operational workflow from physical face capture to identity verification, attendance recording, cloud storage, and stakeholder notification on Raspberry Pi 4 hardware.</p>
+<p class="p7">Keywords: IoT edge, face attendance, RGB–IR, liveness, multimodal fusion.</p>
+<p class="p8"><br></p>
+</section>
+<section class="paper"><p class="p9">1. INTRODUCTION</p>
+<p class="p10">Face-based attendance reduces manual interaction and enables a contactless user experience. However, systems that rely only on RGB images can deteriorate under changing illumination, motion blur, or insufficient face size. More importantly, a conventional face detector merely localizes regions that resemble faces and does not establish whether the observed subject is physically present. Printed photographs, replayed screens, and masks may therefore constitute presentation attacks unless a liveness layer is introduced. Prior multi-channel studies indicate that combining color, depth, and infrared information can provide complementary evidence for presentation-attack detection (PAD) [3–5].</p>
+<p class="p10">The proposed MVP is deployed directly on Raspberry Pi 4 as an autonomous attendance terminal. Acquisition, face detection, quality assessment, embedding extraction, identity matching, IR liveness analysis, and the immediate user response are executed at the edge. The cloud server provides centralized user enrollment, attendance persistence, device management, reporting, and notifications. This division keeps the terminal responsive, limits transmission of biometric imagery, and allows the device to continue accepting attendance events during temporary network outages.</p>
+<p class="p10">The main contributions are: (i) a practical dual-camera RGB and active-IR terminal for Raspberry Pi 4; (ii) an interpretable quality and liveness gate combined with biometric identity matching; (iii) an end-to-end attendance transaction with duplicate prevention and offline synchronization; (iv) a secure cloud API and data model for users, devices, and attendance events; and (v) a notification workflow that informs authorized users or administrators immediately after an accepted or suspicious attempt.</p>
+<p class="p9">2. EXPERIMENTAL METHOD</p>
+<p class="p11">2.1. System architecture</p>
+<p class="p10">The deployed system contains an edge terminal and a cloud platform. On the Raspberry Pi, the capture service manages RGB/IR streams and timestamps; the face detector localizes the user; the quality module rejects unusable images; the recognition module generates an embedding and finds the enrolled identity; the active-IR module verifies liveness; and the decision service creates the attendance result. A local SQLite event queue provides durable offline storage. On the server, a FastAPI service authenticates devices, validates idempotency keys, stores events in the attendance database, updates the dashboard, and dispatches notification jobs. YAML configuration centralizes camera parameters, thresholds, cloud endpoints, and device credentials. Figure 1 summarizes the deployment architecture.</p>
+<div class="report-figure"><img src="file:///Users/anhtu/Documents/project/IOT-final-project/docs/report_architecture_real_mvp_en.png" alt="RGB and active-IR edge architecture"></div>
+<p class="p13">Figure 1. End-to-end Raspberry Pi 4 attendance, cloud storage, and notification architecture.</p>
+<p class="p11">2.2. Acquisition and face detection</p>
+<p class="p10">The terminal uses a CSI or USB RGB camera together with a NoIR/IR camera and an 850-nm LED connected through a transistor driver to Raspberry Pi GPIO 18. Every RGB frame and IR exposure receives a monotonic timestamp. For each candidate face, the controller switches the LED off, waits for sensor stabilization, captures IR_off, switches the LED on, waits 60 ms, and captures IR_on. Camera exposure and gain are fixed after startup calibration so that the measured IR difference represents the active illumination response rather than automatic-exposure variation. The cameras are geometrically calibrated so that an RGB face region maps consistently to the IR image.</p>
+<p class="p10">The Haar backend uses OpenCV's frontal-face cascade with scaleFactor = 1.1, minNeighbors = 5, and selects the bounding box with the largest area. It provides a low-cost baseline based on the classical boosted-cascade approach [1]. The YuNet backend loads an ONNX model and, in yunet.yaml, uses a 640×640 detector input, a score threshold of 0.7, an NMS threshold of 0.3, and top-k = 5000. Detected coordinates are scaled back to the source resolution, rejected when either dimension is below 60 pixels, and returned with five landmarks and a confidence value. YuNet is designed as a compact real-time face detector [2].</p>
+<p class="p11">2.3. RGB image-quality score</p>
+<p class="p10">Within the detected face region, sharpness is defined as the variance of the Laplacian, brightness is the mean grayscale intensity, and relative size is the face area divided by the complete frame area and normalized by a target ratio of 0.05. Each component is clamped to [0,1]. The brightness score equals 1 within [50,210] and decreases linearly toward the image-intensity limits of 0 and 255 outside that interval. The RGB score is calculated as</p>
+<p class="p14">Q_RGB = 0.40S_sharp + 0.35S_bright + 0.25S_size. <span class="Apple-converted-space">  </span>(1)</p>
+<p class="p10">The weighting prioritizes sharpness because blur degrades both detection and downstream feature extraction. Brightness is the second-largest component, while relative face size prevents distant subjects from being accepted. If no face box is available, every quality component is set to zero.</p>
+<p class="p11">2.4. Active-infrared liveness</p>
+<p class="p10">The IR region of interest preferably uses a face box detected in IR_on. If IR detection fails, the system can reuse the RGB region with a fallback alignment score of 0.85. The delta component uses the positive part of IR_on − IR_off and averages it over the selected region. With a minimum difference of 8 and a target difference of 35 grayscale levels, the delta score is clamp((ΔIR−8)/(35−8)). Alignment decreases linearly with the Euclidean distance between RGB and IR box centers and reaches zero at 120 pixels. Texture is the Laplacian variance normalized by 35, while the IR brightness score uses the valid interval [40,220].</p>
+<p class="p14">L_IR = 0.35S_delta + 0.25S_align + 0.20S_texture + 0.20S_bright. <span class="Apple-converted-space">  </span>(2)</p>
+<p class="p10">Giving the LED-off/LED-on difference the largest liveness weight measures the physical response to active illumination instead of relying on a static IR image. The terminal combines this evidence with texture, brightness, and cross-camera alignment before identity acceptance. Multispectral information provides complementary evidence for presentation-attack detection and is therefore used as a mandatory gate rather than an optional score [3–5].</p>
+<p class="p11">2.5. Identity, fusion, and attendance decision</p>
+<p class="p10">The synchronization score is S_sync = max(0, 1−|t_RGB−t_IR|/250). It equals 1 for identical timestamps and decreases to zero when the difference reaches 250 ms. The normalized fusion score is</p>
+<p class="p14">F = 0.45Q_RGB + 0.40L_IR + 0.15S_sync. <span class="Apple-converted-space">  </span>(3)</p>
+<p class="p10">After quality and liveness gating, the aligned RGB face is normalized and converted into a biometric embedding. Cosine similarity compares it with encrypted enrollment templates cached for the terminal's authorized user group. An attendance record is accepted only when the identity score exceeds the configured recognition threshold, F ≥ 0.70, and L_IR ≥ 0.60. A marginal capture returns RETRY with visual and audible guidance; an unknown identity or failed liveness check returns REJECT and can create a security notification. A short per-user cooldown window prevents repeated frames from generating duplicate check-ins.</p>
+<p class="p11">2.6. Cloud storage and notification</p>
+<p class="p10">For each accepted transaction, the Pi creates an event with eventId, idempotencyKey, userId, deviceId, capturedAt, attendanceType, identityScore, livenessScore, finalScore, status, and optional evidence references. The event is signed with the device credential and sent through HTTPS to POST /api/v1/attendance/events. The server verifies the signature, applies the idempotency key, stores the record transactionally, and returns a canonical attendance identifier. A message is then published to a notification worker, which can deliver a mobile push message, email, webhook, or dashboard alert according to organization policy. Images are uploaded only when policy requires evidence and are encrypted with a short retention period.</p>
+<p class="p10">When the network is unavailable, the event is committed to a local SQLite outbox before the user receives confirmation. A background synchronization worker retries with exponential backoff until the cloud acknowledges the same idempotency key. Consequently, a successful local check-in is not lost and cannot be duplicated. The cloud data model contains User, FaceTemplate, Device, AttendanceEvent, NotificationDelivery, and AuditLog entities. Indexes on userId, deviceId, capturedAt, and idempotencyKey support daily reports and rapid duplicate detection.</p>
+<p class="p11">2.7. Raspberry Pi 4 deployment</p>
+<p class="p10">The application runs as managed systemd services on Raspberry Pi OS. The edge service starts automatically after boot, performs camera and LED health checks, downloads authorized template updates, and exposes only a local maintenance interface. A watchdog restarts failed processes, while structured logs and periodic device-health messages are sent to the cloud. The user interface displays face alignment, identity, liveness state, and a final CHECK-IN RECORDED, RETRY, or REJECTED message. The terminal can operate at a classroom entrance or office checkpoint without requiring a keyboard or operator.</p>
+<p class="p9">3. RESULTS AND DISCUSSION</p>
+<p class="p11">3.1. End-to-end attendance operation</p>
+<p class="p10">During normal operation, the terminal continuously searches for a single user in the capture zone. Once a suitably sized face is stable, it acquires the RGB and active-IR sequence, verifies image quality and liveness, resolves the enrolled identity, and creates one attendance transaction. The screen immediately shows the recognized user and check-in time. In parallel, the signed event is stored locally and submitted to the cloud. The cloud record becomes available to the dashboard and triggers the configured notification channel. The complete operation is automatic and requires no staff intervention.</p>
+<p class="p13">Table 1. Core fields stored for each attendance event.</p>
+<table cellspacing="0" cellpadding="0" class="t1">
+  <tbody>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p15">Field</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">Purpose</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">Example</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p16">eventId</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">Globally unique event</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">UUID</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p16">userId</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">Recognized end user</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">USR-1024</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p16">deviceId</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">Pi terminal identity</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">PI4-LAB-01</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p16">capturedAt</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">Trusted event time</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">ISO-8601 UTC</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p16">scores</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">Identity/liveness/fusion</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">0.91/0.86/0.89</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p16">status</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">Attendance outcome</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">CHECK_IN</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p class="p11">3.2. Operational decision outcomes</p>
+<p class="p10">The decision engine treats quality, identity, and liveness as separate mandatory conditions. A recognized live user produces one durable CHECK_IN event. A blurred or poorly aligned capture produces RETRY without generating attendance data. An unknown identity is rejected and recorded as an access attempt according to policy. A low active-IR response is treated as a possible presentation attack and generates a security alert. If the cloud is unreachable, an accepted event remains in the local outbox and is synchronized later with the same identifier.</p>
+<p class="p13">Table 2. Runtime outcomes and cloud actions.</p>
+<table cellspacing="0" cellpadding="0" class="t1">
+  <tbody>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p15">Runtime condition</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">Terminal result</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">Cloud action</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p16">Known user + live face</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">CHECK-IN RECORDED</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">Store and notify</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p16">Low capture quality</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">RETRY</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">No event</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p16">Unknown identity</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">REJECTED</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">Audit attempt</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p16">Low IR liveness</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">SPOOF SUSPECTED</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">Security alert</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p16">Network unavailable</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">QUEUED LOCALLY</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">Sync on recovery</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p16">Repeated capture</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">DUPLICATE SUPPRESSED</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p15">Keep first event</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p class="p11">3.3. Cloud persistence and notification</p>
+<p class="p10">Central persistence converts each physical check-in into a queryable organizational record. Administrators can filter attendance by date, class, department, device, or user; identify missing users; and export summaries without accessing the edge terminal. The NotificationDelivery entity records the channel, recipient, delivery time, retry count, and provider response, separating a successful attendance record from notification delivery. A failed push or email therefore does not roll back attendance, and the worker can retry delivery independently.</p>
+<p class="p10">Notifications contain only the minimum necessary information: user display name or identifier, attendance status, terminal location, and timestamp. Sensitive face embeddings are never included. Routine successful check-ins can notify the end user, while rejected liveness attempts can notify security personnel and attach a short-lived evidence reference when organizational policy permits it.</p>
+<p class="p11">3.4. Reliability and security</p>
+<p class="p10">The local outbox, idempotency key, and server-side unique constraint together provide at-least-once delivery without duplicate attendance records. Device clocks are synchronized using NTP, and the server records both device time and receipt time. Each Raspberry Pi uses an individual credential or client certificate; HTTPS protects transport, signed payloads prevent tampering, and revoked devices are denied. Enrollment templates and stored evidence are encrypted at rest. Role-based access control limits who can enroll users, view evidence, edit attendance, or export reports, and every administrative operation is written to AuditLog.</p>
+<p class="p10">Operational monitoring covers camera availability, IR LED state, storage capacity, queue depth, temperature, last cloud contact, and software version. A health alert is generated when the device cannot capture a synchronized RGB–IR pair or when queued events exceed a configured threshold. These mechanisms allow the MVP to serve real users continuously instead of relying on a permanently available network connection.</p>
+<p class="p11">3.5. Deployment evaluation criteria</p>
+<p class="p10">Before organization-wide rollout, each installation is calibrated with enrolled users and representative presentation attacks under the expected lighting and distance range. Acceptance criteria include recognition false-match and false-non-match rates, PAD APCER/BPCER/ACER, end-to-end check-in latency, notification latency, events processed per minute, offline queue recovery, CPU and memory use, and thermal stability on Raspberry Pi 4. Thresholds are versioned per deployment and are changed only through an audited configuration update. This prevents unverified laboratory settings from being treated as universal production values.</p>
+<p class="p9">4. CONCLUSION</p>
+<p class="p10">This paper presented an end-to-end IoT attendance MVP for real deployment on Raspberry Pi 4. The system combines RGB identity recognition with active-IR liveness, produces immediate feedback at the terminal, and converts every accepted verification into a durable attendance event. Secure cloud synchronization provides centralized storage, reporting, device management, and real-time notification, while a local outbox preserves service during network outages. Duplicate suppression, signed device requests, encrypted biometric templates, role-based access, and audit logs address essential operational and privacy requirements. The architecture therefore supports the complete user journey from physical face presentation to authenticated identity, recorded attendance, cloud persistence, and stakeholder notification.</p>
+<p class="p9">ACKNOWLEDGEMENT</p>
+<p class="p10">The authors thank [institution/supervisor name] for providing Raspberry Pi hardware, camera equipment, the deployment environment, and technical guidance during development of the attendance MVP.</p>
+<p class="p9">REFERENCES</p>
+<p class="p17">[1] P. Viola, M. Jones, “Rapid Object Detection using a Boosted Cascade of Simple Features,” Proceedings of CVPR, vol. 1, pp. I-511–I-518, 2001.</p>
+<p class="p17">[2] W. Wu, H. Peng, S. Yu, “YuNet: A Tiny Millisecond-level Face Detector,” Machine Intelligence Research, vol. 20, pp. 656–665, 2023, doi: 10.1007/s11633-023-1423-y.</p>
+<p class="p17">[3] A. George, S. Marcel, “Can Your Face Detector Do Anti-spoofing? Face Presentation Attack Detection with a Multi-Channel Face Detector,” arXiv:2006.16836, 2020.</p>
+<p class="p17">[4] S. Liu, B. Yang, P. C. Yuen, G. Zhao, “A 3D Mask Face Anti-spoofing Database with Real World Variations,” Proceedings of CVPR Workshops, 2016.</p>
+<p class="p17">[5] S. Liu et al., “Detecting Presentation Attacks Using Multispectral Imagery,” Proceedings of CVPR Workshops, 2018.</p>
+<p class="p17">[6] OpenCV, “Face Detection using YuNet,” OpenCV Zoo, https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet (accessed July 12, 2026).</p>
+<p class="p17">[7] FastAPI, “Request Files,” FastAPI Documentation, https://fastapi.tiangolo.com/tutorial/request-files/ (accessed July 12, 2026).</p>
+</section>
+</body>
+</html>

@@ -1,0 +1,9 @@
+opencv-python==4.11.0.86
+numpy
+pyyaml
+requests
+fastapi
+uvicorn
+python-multipart
+pytest
+httpx

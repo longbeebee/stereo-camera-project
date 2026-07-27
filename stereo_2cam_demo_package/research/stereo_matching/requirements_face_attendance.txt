@@ -1,0 +1,14 @@
+﻿# Diem danh khuon mat 2 camera - phien ban da kiem chung tren Python 3.13.7
+# Cai: py -m pip install -r requirements.txt
+
+numpy==2.5.0
+opencv-python==4.13.0
+mediapipe==0.10.35
+
+# Nhan dien danh tinh (06/07/08). Lan dau chay tu dong tai model pack buffalo_l (~280MB).
+insightface==1.0.1
+onnxruntime==1.27.0
+
+# Ve figure cho bao cao (09)
+matplotlib==3.11.0
+
